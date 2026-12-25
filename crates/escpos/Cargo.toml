@@ -1,0 +1,12 @@
+[package]
+name = "escpos"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "ESC/POS tokenizer, interpreter and 1-bit receipt renderer"
+
+[dependencies]
+ab_glyph = "0.2"
+epaint_default_fonts = "0.38"
+qrcode = { version = "0.14", default-features = false }
+barcoders = { version = "2", default-features = false }

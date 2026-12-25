@@ -1,0 +1,83 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - os: macos-latest
+            target: aarch64-apple-darwin
+          - os: macos-latest
+            target: x86_64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Linux build dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libgl1-mesa-dev libasound2-dev
+      - run: cargo test --workspace
+        if: matrix.target != 'x86_64-apple-darwin'
+      - run: cargo build --release --target ${{ matrix.target }} -p posprint-sim -p sendprint
+      # Zipped because artifacts lose the executable bit of the files in the .app.
+      - name: macOS app bundle
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p bundle
+          scripts/bundle-macos.sh target/${{ matrix.target }}/release/posprint-sim bundle
+          cp target/${{ matrix.target }}/release/sendprint bundle/
+          ditto -c -k bundle posprint-sim-${{ matrix.target }}.zip
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'macOS'
+        with:
+          name: posprint-sim-${{ matrix.target }}
+          path: posprint-sim-${{ matrix.target }}.zip
+      - uses: actions/upload-artifact@v4
+        if: runner.os != 'macOS'
+        with:
+          name: posprint-sim-${{ matrix.target }}
+          path: |
+            target/${{ matrix.target }}/release/posprint-sim*
+            target/${{ matrix.target }}/release/sendprint*
+            !target/${{ matrix.target }}/release/*.d
+      # MSIX package for the Microsoft Store. The identity comes from the
+      # repository variables MSIX_IDENTITY_NAME and MSIX_PUBLISHER (Partner
+      # Center > Product > Product identity). Without them the job still runs,
+      # with a test identity, so a broken manifest or script is caught on every
+      # push - that package is for testing only and cannot be uploaded.
+      - name: MSIX package
+        id: msix
+        if: matrix.target == 'x86_64-pc-windows-msvc'
+        shell: pwsh
+        env:
+          MSIX_IDENTITY_NAME: ${{ vars.MSIX_IDENTITY_NAME }}
+          MSIX_PUBLISHER: ${{ vars.MSIX_PUBLISHER }}
+        run: |
+          $name = $env:MSIX_IDENTITY_NAME
+          $publisher = $env:MSIX_PUBLISHER
+          $store = [bool]$name -and [bool]$publisher
+          if (-not $store) {
+            Write-Host 'MSIX_IDENTITY_NAME / MSIX_PUBLISHER are not set: packing with a test identity.'
+            $name = 'Test.POSPrintSimulator'
+            $publisher = 'CN=Test'
+          }
+          & .\packaging\windows\make-msix.ps1 -IdentityName $name -Publisher $publisher
+          $suffix = if ($store) { '' } else { '-test-identity' }
+          "suffix=$suffix" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        if: matrix.target == 'x86_64-pc-windows-msvc'
+        with:
+          name: posprint-sim-msix${{ steps.msix.outputs.suffix }}
+          path: dist/*.msix

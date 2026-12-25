@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["crates/escpos", "crates/printer", "crates/app", "crates/sendprint"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+authors = ["Black Mamba Asia"]
+license = "UNLICENSED"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

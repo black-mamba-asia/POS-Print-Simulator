@@ -1,0 +1,29 @@
+[package]
+name = "posprint-sim"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "Network thermal (ESC/POS) printer simulator - native desktop app"
+
+[[bin]]
+name = "posprint-sim"
+path = "src/main.rs"
+
+[dependencies]
+escpos = { path = "../escpos" }
+printer = { path = "../printer" }
+egui = { version = "0.38", default-features = false, features = ["monochrome_emoji_fonts"] }
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "wayland", "x11"] }
+tray-icon = { version = "0.28", default-features = false, features = ["ksni"] }
+rfd = "0.18"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+log = "0.4"
+png = "0.18"
+rodio = { version = "0.23", default-features = false, features = ["playback"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+
+[build-dependencies]
+winresource = "0.1"
+

@@ -1,0 +1,11 @@
+[package]
+name = "sendprint"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description = "Send a raw ESC/POS file or the sample receipt to a network printer"
+
+[dependencies]
+escpos = { path = "../escpos" }
+printer = { path = "../printer" }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
