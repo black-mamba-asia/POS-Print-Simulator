@@ -10,6 +10,7 @@ rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$1" "$app/Contents/MacOS/posprint-sim"
 cp "$root/crates/app/assets/icon.icns" "$app/Contents/Resources/icon.icns"
+cp "$root/LICENSE" "$app/Contents/Resources/LICENSE"
 cat > "$app/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -26,7 +27,7 @@ cat > "$app/Contents/Info.plist" <<EOF
   <key>CFBundleVersion</key><string>$version</string>
   <key>LSMinimumSystemVersion</key><string>11.0</string>
   <key>LSApplicationCategoryType</key><string>public.app-category.developer-tools</string>
-  <key>NSHumanReadableCopyright</key><string>by Black Mamba Asia</string>
+  <key>NSHumanReadableCopyright</key><string>by Black Mamba Asia - public domain (Unlicense), no rights reserved</string>
   <key>NSHighResolutionCapable</key><true/>
 </dict>
 </plist>

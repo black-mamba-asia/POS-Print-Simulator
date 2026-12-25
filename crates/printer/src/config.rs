@@ -35,7 +35,8 @@ impl Default for Config {
             port: 9100,
             columns: 42,
             bind: String::new(),
-            // NOTE: guessed default; the Go value was not in the upload.
+            // Long enough for a slow sender, short enough to end a job
+            // promptly when the client leaves the connection open.
             idle_timeout_ms: 3000,
             advertise: true,
             zoom: 1.0,

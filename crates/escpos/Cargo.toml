@@ -3,6 +3,7 @@ name = "escpos"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
+license.workspace = true
 description = "ESC/POS tokenizer, interpreter and 1-bit receipt renderer"
 
 [dependencies]

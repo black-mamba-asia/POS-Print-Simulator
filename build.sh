@@ -9,7 +9,7 @@ cargo build --release -p posprint-sim -p sendprint
 out="dist/posprint-sim-$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m)"
 rm -rf "$out" && mkdir -p "$out"
 ext=""; case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) ext=".exe";; esac
-cp "target/release/sendprint$ext" README.md "$out/"
+cp "target/release/sendprint$ext" README.md LICENSE "$out/"
 if [ "$(uname -s)" = Darwin ]; then
   scripts/bundle-macos.sh target/release/posprint-sim "$out"
 else

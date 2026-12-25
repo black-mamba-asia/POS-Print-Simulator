@@ -6,7 +6,7 @@ members = ["crates/escpos", "crates/printer", "crates/app", "crates/sendprint"]
 version = "1.0.0"
 edition = "2021"
 authors = ["Black Mamba Asia"]
-license = "UNLICENSED"
+license = "Unlicense"
 
 [profile.release]
 opt-level = "s"

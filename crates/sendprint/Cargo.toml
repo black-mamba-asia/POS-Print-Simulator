@@ -3,6 +3,7 @@ name = "sendprint"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
+license.workspace = true
 description = "Send a raw ESC/POS file or the sample receipt to a network printer"
 
 [dependencies]

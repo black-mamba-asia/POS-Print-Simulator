@@ -780,6 +780,12 @@ impl App {
                     }
                 }
                 ui.end_row();
+                ui.label("License");
+                ui.horizontal(|ui| {
+                    ui.label(RichText::new("public domain (Unlicense)").small());
+                    ui.label(RichText::new("- no rights reserved").small().weak());
+                });
+                ui.end_row();
                 ui.label("Settings and log");
                 ui.horizontal(|ui| {
                     let dir = self.dir.display().to_string();

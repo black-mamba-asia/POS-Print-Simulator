@@ -9,7 +9,8 @@ fn main() {
         res.set("ProductName", "POS Print Simulator");
         res.set("FileDescription", "POS Print Simulator");
         res.set("CompanyName", "Black Mamba Asia");
-        res.set("LegalCopyright", "Black Mamba Asia");
+        // Public domain: the field states that rather than claiming a right.
+        res.set("LegalCopyright", "Public domain (Unlicense) - no rights reserved");
         res.compile().expect("embed Windows icon");
     }
 }

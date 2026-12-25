@@ -3,6 +3,7 @@ name = "printer"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
+license.workspace = true
 description = "Network printer core: TCP 9100 listener, job store, config"
 
 [dependencies]

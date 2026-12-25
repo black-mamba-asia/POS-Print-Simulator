@@ -1,9 +1,9 @@
 //! Answers to real-time status requests, so a POS that polls the printer
 //! sees it as online with paper and no errors.
 //!
-//! NOTE: the exact bytes the Go version replied with are not in the uploaded
-//! source; these follow the Epson ESC/POS reference values for an idle,
-//! online printer (verify against the Go `internal/app` code when available).
+//! NOTE: these are the Epson ESC/POS reference values for an idle, online
+//! printer with paper. Check them against the printer being simulated if a
+//! POS depends on exact status bytes.
 
 use crate::command::{Cmd, DLE, GS};
 

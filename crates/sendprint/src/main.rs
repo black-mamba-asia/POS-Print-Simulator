@@ -4,7 +4,7 @@
 //!     sendprint -host 192.168.1.10:9100 -sample -cols 32
 //!     sendprint -host 127.0.0.1:9100 receipt.bin
 //!
-//! Flags keep the Go tool's single-dash spelling; `--flag` works too.
+//! Flags use the single-dash spelling; `--flag` works too.
 
 use std::process::exit;
 

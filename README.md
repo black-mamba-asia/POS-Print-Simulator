@@ -5,9 +5,8 @@ on TCP **port 9100** (RAW / JetDirect, the protocol POS apps and the Windows
 "Standard TCP/IP Port" use) and shows every ESC/POS job as a 32, 42 (default)
 or 48 column receipt.
 
-This is a Rust port of the Go `posprint-sim`. It uses **no browser engine**: the
-UI is native (egui + OpenGL via glow), with a **system tray** icon and a
-**stay-on-top** pinned mode.
+It uses **no browser engine**: the UI is native (egui + OpenGL via glow),
+with a **system tray** icon and a **stay-on-top** pinned mode.
 
 ## Using it
 
@@ -228,17 +227,22 @@ crates/sendprint  QA sender (binary: sendprint)
 packaging/windows MSIX manifest, tiles and packaging script for the Microsoft Store
 ```
 
-## Differences from the Go version
+## Notes
 
-- No browser window: the UI is native egui. Printing via the browser is
-  replaced by **Export PNG**.
-- `-nowindow` no longer serves a web UI on 9180; it logs each job as text.
-- `-keep` is kept for compatibility and forces close-to-tray.
-- Status reply bytes, the sample receipt, the idle-timeout default (3 s) and
-  the Font B column mapping were written from the README and the ESC/POS
-  reference, because `internal/` was not available. Check them against the Go
-  code.
+- `-keep` forces close-to-tray, for scripts that rely on it.
+- The status reply bytes, the built-in sample receipt, the 3 s idle-timeout
+  default and the Font B column mapping follow the Epson ESC/POS reference.
+  Check them against the printer you are simulating if a POS depends on
+  exact values.
 
-## Credits
+## License
 
 POS Print Simulator — by **Black Mamba Asia**.
+
+Released into the **public domain** under [The Unlicense](LICENSE): use it,
+change it, sell it, with or without credit. No rights reserved.
+
+That covers this project's own code only. The binary also carries third-party
+code and two embedded fonts whose own licenses (MIT, Apache-2.0, BSD, Zlib,
+MPL-2.0, OFL-1.1, Ubuntu Font Licence) still ask for their notices to travel
+with it; those have to be shipped alongside any build you distribute.

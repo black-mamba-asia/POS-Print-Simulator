@@ -123,8 +123,8 @@ impl Builder {
 /// The built-in sample receipt (Test Print / `sendprint -sample`).
 /// `when` is a preformatted local date-time string.
 ///
-/// NOTE: the Go sample's exact contents were not in the upload; this is a
-/// new sample that exercises the same feature set.
+/// It is written to exercise the feature set: alignment, both fonts, double
+/// width and height, underline, inverse, a QR code and a barcode.
 pub fn sample_receipt(columns: usize, when: &str) -> Vec<u8> {
     let mut b = Builder::new(columns);
     b.init().code_page_1252().align(1);

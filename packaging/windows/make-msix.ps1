@@ -74,6 +74,7 @@ New-Item -ItemType Directory -Path (Join-Path $stage 'Assets') -Force | Out-Null
 
 Copy-Item (Join-Path $root "target\$target\release\posprint-sim.exe") $stage
 Copy-Item (Join-Path $here 'Assets\*.png') (Join-Path $stage 'Assets')
+Copy-Item (Join-Path $root 'LICENSE') $stage
 
 $manifest = Get-Content (Join-Path $here 'AppxManifest.xml') -Raw
 $manifest = $manifest.

@@ -3,6 +3,7 @@ name = "posprint-sim"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
+license.workspace = true
 description = "Network thermal (ESC/POS) printer simulator - native desktop app"
 
 [[bin]]
